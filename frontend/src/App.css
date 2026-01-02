@@ -1,0 +1,63 @@
+/* ==========================================================
+   🌤️ Soft Luxury Aurora Background (Login / Signup Pages)
+========================================================== */
+.aurora-bg {
+  background: linear-gradient(
+    135deg,
+    #f9f9ff,   /* pearl white base */
+    #e3f2fd,   /* soft sky blue */
+    #fce4ec,   /* light blush pink */
+    #fff9e6,   /* gentle pastel yellow */
+    #e8f5e9    /* minty green tint */
+  );
+  background-size: 900% 900%;
+  animation: softAuroraShift 40s ease-in-out infinite;
+  transition: background 1s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating pastel glows */
+.aurora-bg::before,
+.aurora-bg::after {
+  content: "";
+  position: fixed;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(180px);
+  opacity: 0.3;
+  animation: softGlowMove 35s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Soft pink glow (top-left) */
+.aurora-bg::before {
+  background: radial-gradient(circle at center, rgba(255, 182, 193, 0.4), transparent 70%);
+  top: -10%;
+  left: -10%;
+}
+
+/* Soft blue glow (bottom-right) */
+.aurora-bg::after {
+  background: radial-gradient(circle at center, rgba(173, 216, 230, 0.35), transparent 70%);
+  bottom: -10%;
+  right: -10%;
+}
+
+/* Gradient flow animation */
+@keyframes softAuroraShift {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 50% 100%; }
+  50% { background-position: 100% 50%; }
+  75% { background-position: 50% 0%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Gentle motion for glowing orbs */
+@keyframes softGlowMove {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.25; }
+  50% { transform: translate(10%, -8%) scale(1.2); opacity: 0.4; }
+  100% { transform: translate(-8%, 10%) scale(1); opacity: 0.25; }
+}

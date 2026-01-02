@@ -1,0 +1,632 @@
+/* --- Clean & Corrected PlannerPage.css --- */
+
+:root {
+  --font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-5: 1.25rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+
+  --border-radius-md: 0.5rem;
+  --border-radius-lg: 1rem;
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 6px 14px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8px 22px rgba(0, 0, 0, 0.1);
+
+  --transition: 0.3s ease;
+
+  /* Added for new sections */
+  --red: #e53e3e;
+  --yellow: #d69e2e;
+  --border-color-light: #e5e7eb;
+  --text-color-muted: #6b7280;
+  --background-light: #f9fafb;
+}
+
+/* --- THEME COLORS --- */
+body.male-theme {
+  --primary-color: #007bff;
+  --primary-light: #4facfe;
+  --gradient-bg: linear-gradient(135deg, #dbeafe, #93c5fd);
+}
+body.female-theme {
+  --primary-color: #ff69b4;
+  --primary-light: #ffb6c1;
+  --gradient-bg: linear-gradient(135deg, #fde2e9, #f9a8d4);
+}
+body.other-theme {
+  --primary-color: #9b59b6;
+  --primary-light: #c084fc;
+  --gradient-bg: linear-gradient(135deg, #ede9fe, #c4b5fd);
+}
+
+/* --- GLOBAL --- */
+body {
+  font-family: var(--font-family);
+  background: var(--gradient-bg);
+  color: #1f2937;
+  margin: 0;
+  min-height: 100vh;
+  transition: background 0.5s ease;
+}
+
+/* --- MAIN WRAPPER --- */
+.app-background-theme {
+  max-width: 960px;
+  margin: 3rem auto;
+  background: white;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-8);
+  transition: var(--transition);
+  position: relative;
+}
+
+/* --- HAMBURGER MENU BUTTON --- */
+.menu-toggle-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 38px;
+  height: 30px;
+  background: #fff;
+  border: 1px solid var(--border-color-light);
+  border-radius: 8px;
+  padding: 6px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.menu-toggle-btn .bar {
+  width: 100%;
+  height: 3px;
+  background: #6b7280;
+  border-radius: 3px;
+  transition: background 0.3s;
+}
+
+.menu-toggle-btn:hover .bar {
+  background: var(--primary-color);
+}
+
+/* --- HEADER --- */
+header {
+  text-align: center;
+  margin-bottom: var(--spacing-8);
+}
+header h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--primary-color);
+  margin: 0 0 var(--spacing-2);
+}
+header p {
+  color: #4b5563;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* --- PROFILE CARD --- */
+.profile-summary-card {
+  background: var(--background-light);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-6);
+  margin-bottom: var(--spacing-8);
+  text-align: center;
+}
+
+.profile-summary-card h3 {
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-2);
+}
+
+.profile-details-list {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-3);
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.profile-details-list li {
+  background: white;
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--border-radius-md);
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* --- FORM --- */
+.user-form {
+  background: #ffffff;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--spacing-8);
+  margin-bottom: var(--spacing-8);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--spacing-6) var(--spacing-8);
+  align-items: start;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: var(--spacing-2);
+  font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+  padding: var(--spacing-3);
+  border: 1px solid #d1d5db;
+  border-radius: var(--border-radius-md);
+  font-size: 1rem;
+  font-family: var(--font-family); /* Ensure font is inherited */
+  transition: border 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.15);
+}
+
+/* --- CHECKBOX GRID --- */
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--spacing-3);
+  padding: var(--spacing-4);
+  background: var(--background-light);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--border-radius-md);
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.checkbox-item label {
+  font-size: 0.9rem;
+  color: #374151;
+  margin-bottom: 0; /* Override form-group label margin */
+}
+
+/* --- SUBMIT BUTTON --- */
+button[type="submit"] {
+  background: var(--primary-color);
+  color: white;
+  font-weight: 600;
+  padding: var(--spacing-4);
+  border: none;
+  border-radius: var(--border-radius-md);
+  width: 100%;
+  margin-top: var(--spacing-8);
+  cursor: pointer;
+  font-size: 1rem; /* Added for consistency */
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button[type="submit"]:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+button[type="submit"]:disabled {
+  background: #b0bec5;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* --- FIXED DOUBLE BUTTON ISSUE --- */
+button.menu-toggle-btn + .planner-container button[type="submit"] {
+  margin-top: var(--spacing-8);
+}
+
+/* ---
+---
+--- NEW CSS (SWAP, RESULTS, MEALS) STARTS HERE ---
+---
+---
+--- */
+
+/* --- STATUS (LOADER/ERROR) --- */
+.status-container {
+  min-height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--spacing-4);
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  border: 3px solid;
+  border-color: var(--primary-color) var(--primary-color) transparent transparent;
+  animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-message {
+  color: var(--red);
+  font-weight: 500;
+  background-color: rgba(229, 62, 62, 0.05);
+  border: 1px solid rgba(229, 62, 62, 0.3);
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--border-radius-md);
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* --- CLEANER RESULTS --- */
+.results-container {
+  margin-top: var(--spacing-10);
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.results-header {
+  text-align: center;
+  margin-bottom: var(--spacing-6);
+  border-bottom: 1px solid var(--border-color-light);
+  padding-bottom: var(--spacing-4);
+}
+.results-header h2 {
+  color: var(--primary-color);
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* --- PLAN CONTROLS (DAY SELECTOR, TARGETS) --- */
+.plan-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-6);
+  padding: var(--spacing-4);
+  border-radius: var(--border-radius-lg);
+  background: var(--background-light);
+  border: 1px solid var(--border-color-light);
+  margin-bottom: var(--spacing-6);
+}
+
+.day-selector-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  flex-shrink: 0;
+}
+
+.day-selector-container label {
+  font-weight: 600;
+  color: #374151;
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+.day-selector-container select {
+  padding: var(--spacing-3);
+  border: 1px solid #d1d5db;
+  border-radius: var(--border-radius-md);
+  font-size: 1rem;
+  font-family: var(--font-family);
+  cursor: pointer;
+}
+.day-selector-container select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.15);
+}
+
+/* --- TARGETS/WARNINGS/TOTALS CARDS --- */
+.targets-card, .warnings-card {
+  padding: var(--spacing-5);
+  margin-bottom: var(--spacing-6);
+  background: var(--background-light);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--border-color-light);
+}
+
+.targets-card h3, .warnings-card h3, .totals-card h4 {
+  margin-top: 0;
+  font-size: 1.25rem;
+  color: #1f2937;
+  padding-bottom: var(--spacing-3);
+  margin-bottom: var(--spacing-4);
+  border-bottom: 1px solid var(--border-color-light);
+}
+
+.nutrient-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+}
+
+.nutrient-pills span {
+  background: white;
+  border: 1px solid var(--border-color-light);
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: 999px; /* Pill shape */
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-color-muted);
+}
+
+.warnings-card ul {
+  padding-left: var(--spacing-5);
+  margin: 0;
+}
+
+.warnings-card li {
+  margin-bottom: var(--spacing-2);
+  color: var(--yellow);
+  font-weight: 500;
+}
+
+.warnings-card li::marker {
+  content: '⚠ ';
+}
+
+/* --- MEAL CARDS --- */
+.meals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-6);
+  margin-top: var(--spacing-8);
+  margin-bottom: var(--spacing-8);
+}
+
+.meal-card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color-light);
+  transition: var(--transition);
+}
+
+.meal-card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.meal-title {
+  padding: var(--spacing-4) var(--spacing-5);
+  color: white;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.meal-title.breakfast { background: #f39c12; }
+.meal-title.lunch { background: #2ecc71; }
+.meal-title.dinner { background: #3498db; }
+.meal-title.snack { background: #9b59b6; }
+
+.meal-items {
+  padding: var(--spacing-5);
+  flex-grow: 1;
+}
+
+.meal-items p {
+  margin: 0 0 var(--spacing-3) 0;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  color: #1f2937;
+}
+
+.meal-items p:last-child {
+  margin-bottom: 0;
+}
+
+.meal-items span {
+  color: var(--text-color-muted);
+  font-style: italic;
+  margin-left: var(--spacing-4);
+  text-align: right;
+  flex-shrink: 0; /* Prevent nutrient string from wrapping */
+}
+
+.meal-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-3);
+  /* Ensure it's not wrapped in a <p> tag */
+}
+
+.meal-item-row p {
+  margin-bottom: 0;
+  flex-grow: 1; /* Allow food name to take available space */
+}
+
+.swap-button {
+  padding: var(--spacing-1) var(--spacing-3);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  background: transparent;
+  border: 1px solid var(--primary-color);
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0; /* Prevent button from shrinking */
+}
+
+.swap-button:hover {
+  background: var(--primary-color);
+  color: white;
+}
+
+.swap-button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+  border-color: var(--text-color-muted);
+  color: var(--text-color-muted);
+  background: transparent;
+}
+
+/* --- TOTALS CARD (at bottom) --- */
+.totals-card {
+  padding: var(--spacing-5);
+  margin-top: var(--spacing-6);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--border-color-light);
+  background: white;
+}
+
+.totals-card h4 {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: var(--spacing-4);
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.totals-card .nutrient-pills {
+  justify-content: center;
+}
+
+/* --- MEDIA QUERIES --- */
+@media (max-width: 768px) {
+  .app-background-theme {
+    padding: var(--spacing-4);
+    margin-top: var(--spacing-4);
+    margin-bottom: var(--spacing-4);
+  }
+  .user-form {
+    padding: var(--spacing-6) var(--spacing-4);
+  }
+  header h1 {
+    font-size: 2.25rem;
+  }
+  .plan-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .day-selector-container {
+    align-items: center;
+  }
+  .day-selector-container select {
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-background-theme {
+    padding: var(--spacing-2);
+    margin-top: var(--spacing-2);
+    margin-bottom: var(--spacing-2);
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .checkbox-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .user-form {
+    padding: var(--spacing-5) var(--spacing-3);
+  }
+  .meal-item-row {
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+  }
+}
+/* --- Circular Progress Bar CSS --- */
+
+.progress-widget {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-5); /* Adjust gap as needed */
+  flex-grow: 1;
+}
+
+.circular-progress {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  /* This conic-gradient creates the progress.
+    '--progress-angle' is a CSS variable you set from JavaScript.
+    Example: style={{ '--progress-angle': '72deg' }} for 20%.
+  */
+  background: conic-gradient(var(--primary-color) var(--progress-angle, 0deg), var(--border-color-light) 0deg);
+  transition: background 0.5s ease-out;
+}
+
+.circular-progress::before {
+  content: '';
+  position: absolute;
+  width: 70px; /* This creates the "hole" in the middle */
+  height: 70px;
+  border-radius: 50%;
+  background: #ffffff; /* Use 'white' or your card's background color */
+  z-index: 1;
+  transition: background-color 0.5s ease;
+}
+
+.progress-value {
+  position: relative;
+  z-index: 2; /* Sits on top of the ::before element */
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.progress-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1f2937; /* Main text color */
+  margin: 0;
+}

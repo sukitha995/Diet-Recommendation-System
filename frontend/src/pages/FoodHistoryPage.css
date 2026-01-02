@@ -1,0 +1,206 @@
+/* /frontend/pages/FoodHistoryPage.css */
+
+.history-page-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--spacing-8);
+  color: var(--text-primary);
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-8);
+  padding-bottom: var(--spacing-6);
+  border-bottom: 2px solid var(--border-color);
+}
+
+.history-header h1 {
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.history-header-actions {
+    display: flex;
+    gap: var(--spacing-4);
+}
+
+.btn-back-to-planner,
+.btn-clear-history {
+  display: inline-block;
+  padding: var(--spacing-3) var(--spacing-5);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--border-radius-md);
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-medium);
+  border: none;
+}
+
+.btn-back-to-planner {
+  background-color: var(--primary-color);
+  color: white;
+}
+.btn-back-to-planner:hover {
+  background-color: var(--primary-color-dark);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-clear-history {
+  background-color: var(--red-light);
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+.btn-clear-history:hover {
+    background-color: var(--red);
+    color: white;
+    box-shadow: var(--shadow-md);
+}
+
+.loading-message,
+.error-message,
+.no-history-message {
+  text-align: center;
+  padding: var(--spacing-10);
+  font-size: 1.2rem;
+  background-color: var(--surface-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.error-message {
+  color: var(--red);
+}
+
+.no-history-message p {
+  margin: var(--spacing-2) 0;
+}
+
+.history-list {
+  display: grid;
+  gap: var(--spacing-6);
+}
+
+.history-card {
+  background-color: var(--surface-color);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition: var(--transition-medium);
+}
+.history-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+.history-card-header {
+  background-color: var(--background-light);
+  padding: var(--spacing-4) var(--spacing-6);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+}
+.history-card-header strong {
+  color: var(--text-secondary);
+}
+.history-card-header span {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.history-card-body {
+  padding: var(--spacing-6);
+}
+
+.history-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-5);
+  padding-bottom: var(--spacing-4);
+  margin-bottom: var(--spacing-4);
+  border-bottom: 1px solid var(--border-color);
+}
+.history-targets strong {
+  color: var(--text-primary);
+  flex-basis: 100%;
+}
+.history-targets span {
+  background-color: var(--background-light);
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--border-radius-sm);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.history-warnings {
+  margin: 0;
+  padding-left: var(--spacing-5);
+  font-size: 0.9rem;
+}
+.history-warnings li {
+  color: var(--orange-dark);
+  margin-bottom: var(--spacing-2);
+}
+body.dark-mode .history-warnings li {
+    color: var(--orange-light);
+}
+.history-five-day-plan {
+  margin-top: var(--spacing-6);
+  padding-top: var(--spacing-6);
+  border-top: 1px dashed var(--border-color);
+}
+
+.history-day-card {
+  margin-bottom: var(--spacing-6);
+}
+
+.history-day-card h4 {
+  font-size: 1.25rem;
+  color: var(--primary-color);
+  margin-bottom: var(--spacing-4);
+}
+
+.history-meals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-4);
+}
+
+.history-meal-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+  background-color: var(--surface-color);
+}
+
+/* Using the same meal colors from the planner */
+.meal-title {
+  padding: var(--spacing-2) var(--spacing-4);
+  color: white;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.meal-title.breakfast { background: #f39c12; }
+.meal-title.lunch { background: #2ecc71; }
+.meal-title.dinner { background: #3498db; }
+.meal-title.snack { background: #9b59b6; }
+
+.history-meal-items {
+  padding: var(--spacing-4);
+}
+
+.history-meal-items p {
+  margin: 0 0 var(--spacing-2) 0;
+  font-size: 0.9rem;
+}
+.history-meal-items p:last-child {
+  margin-bottom: 0;
+}

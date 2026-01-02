@@ -1,0 +1,271 @@
+/* PersonalInfoSetupPage.css
+   Updated: Full dark/light mode theme toggle support
+   + Transparent container for animated background visibility
+*/
+
+/* --- Base Theme Variables (Default: Light Mode) --- */
+:root {
+  --page-bg: transparent; /* remove solid bg */
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+  --text: #111827;
+  --accent: #2563eb;
+  --accent-strong: #1e40af;
+  --danger: #dc2626;
+  --success: #16a34a;
+  --card-shadow: 0 10px 30px rgba(16, 24, 40, 0.08);
+  --radius: 12px;
+}
+
+/* --- Dark Mode Overrides --- */
+[data-theme='dark'] {
+  --page-bg: transparent;
+  --card-bg: rgba(17, 24, 39, 0.85);
+  --muted: #9ca3af;
+  --text: #f9fafb;
+  --accent: #3b82f6;
+  --accent-strong: #1d4ed8;
+  --danger: #f87171;
+  --success: #22c55e;
+  --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* --- Page + Card Layout --- */
+.setup-container {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  box-sizing: border-box;
+  background: var(--page-bg); /* transparent now */
+}
+
+.setup-card {
+  width: 100%;
+  max-width: 760px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 22px;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(12px); /* subtle glass effect for animated bg */
+}
+
+/* --- Title + Subtitle --- */
+.setup-title {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.setup-subtitle {
+  margin: 6px 0 18px 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* --- Progress Bar --- */
+.progress-bar-bg {
+  width: 100%;
+  height: 10px;
+  background: rgba(99, 102, 241, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.progress-bar-fg {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  border-radius: 999px;
+  transition: width 380ms cubic-bezier(.2, .9, .2, 1);
+}
+
+/* --- Step Card Container --- */
+.card-container {
+  position: relative;
+  min-height: 170px;
+  margin-bottom: 18px;
+}
+
+.step-card {
+  position: absolute;
+  inset: 0;
+  padding: 12px 6px;
+  box-sizing: border-box;
+  transition: transform 360ms cubic-bezier(.2, .9, .2, 1),
+              opacity 300ms ease, z-index 0ms;
+  transform-origin: center;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-card.active {
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 30;
+}
+
+.step-card.exit-left {
+  transform: translateX(-18%) scale(.98);
+  opacity: 0;
+  z-index: 10;
+}
+
+.step-card.enter-right {
+  transform: translateX(18%) scale(.98);
+  opacity: 0;
+  z-index: 5;
+}
+
+.step-card form {
+  width: 100%;
+  max-width: 540px;
+}
+
+/* --- Form Styles --- */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.form-input {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(3, 73, 211, 0.4);
+  font-size: 1rem;
+  outline: none;
+  background: rgba(176, 153, 153, 0.85);
+  color: var(--text);
+  transition: box-shadow 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+
+[data-theme='dark'] .form-input {
+  background: rgba(108, 147, 202, 0.85);
+  border: 1px solid rgba(75, 85, 99, 0.6);
+  color: var(--text);
+}
+
+.form-input:focus {
+  box-shadow: 0 6px 18px rgba(147, 177, 243, 0.12);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* --- Select Input --- */
+.form-input[type="select"], select.form-input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+                    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  padding-right: 40px;
+}
+
+/* --- Messages --- */
+.field-error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: 6px;
+}
+
+.success-message {
+  color: var(--success);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* --- Buttons --- */
+.button-nav-container {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 160ms ease;
+}
+
+.btn-back {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid rgba(230, 233, 239, 0.4);
+}
+
+[data-theme='dark'] .btn-back {
+  border-color: rgba(75, 85, 99, 0.6);
+}
+
+.btn-next {
+  background: var(--accent);
+  color: rgb(92, 88, 88);
+  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.15);
+}
+
+.btn-save {
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  color: white;
+  box-shadow: 0 8px 26px rgba(30, 64, 175, 0.15);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+  .button-nav-container {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .btn {
+    width: 100%;
+  }
+  .card-container {
+    min-height: 230px;
+  }
+}
+
+/* --- Utility + Accessibility --- */
+.form-input:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.12);
+  outline-offset: 2px;
+}
+
+.step-card::-webkit-scrollbar {
+  height: 6px;
+}

@@ -1,0 +1,297 @@
+/* ---
+Styles for Auth Pages (Login/Signup)
+File: LoginPage.css
+--- */
+
+/* --- FINAL FIX: This line is commented out --- */
+/*@import url('./AnimatedBase.css');
+
+/* ==========================================================
+   BASE LOGIN PAGE STYLING
+========================================================== */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: var(--spacing-4);
+  position: relative;
+}
+
+/* ---------------------- Auth Card ---------------------- */
+.auth-form {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: var(--spacing-10);
+  border-radius: var(--border-radius-lg);
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+  width: 100%;
+  max-width: 420px;
+  animation: formFadeIn 0.7s ease-out forwards;
+  transition: background-color 0.3s ease, color 0.3s ease,
+              box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+@keyframes formFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------------- Header ---------------------- */
+.auth-form h2 {
+  text-align: center;
+  margin: 0 0 var(--spacing-8);
+  font-weight: 700;
+  font-size: 2.2rem;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------------------- Inputs ---------------------- */
+.auth-form .form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--spacing-6);
+}
+
+.auth-form .form-group label {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-2);
+  font-size: 0.9rem;
+}
+
+.auth-form .form-group input {
+  padding: var(--spacing-4);
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  font-size: 1rem;
+  background-color: var(--background-light);
+  color: var(--text-primary);
+  transition: all 0.2s ease-in-out;
+}
+
+.auth-form .form-group input::placeholder {
+  color: var(--text-muted);
+}
+
+.auth-form .form-group input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background-color: var(--surface-color);
+  box-shadow: 0 0 0 4px rgba(74, 144, 226, 0.1);
+}
+
+/* ---------------------- Submit Button ---------------------- */
+.auth-form button[type="submit"] {
+  display: block;
+  width: 100%;
+  padding: var(--spacing-4) var(--spacing-6);
+  margin-top: var(--spacing-4);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--primary-gradient);
+  border: none;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  background-size: 200% auto;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px -5px var(--primary-color-light);
+}
+
+.auth-form button[type="submit"]:hover {
+  background-position: right center;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px -5px var(--primary-color);
+}
+
+.auth-form button[type="submit"]:active {
+  transform: scale(0.98) translateY(-1px);
+}
+
+.auth-form button[type="submit"]:disabled {
+  background: #b0bec5;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+  animation: pulseDisabled 2s ease-in-out infinite;
+}
+
+@keyframes pulseDisabled {
+  0%, 100% { background-color: #b0bec5; }
+  50% { background-color: #cfd8dc; }
+}
+
+/* ---------------------- Switch Text ---------------------- */
+.auth-switch {
+  text-align: center;
+  margin-top: var(--spacing-6);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.auth-switch a {
+  color: var(--primary-color);
+  font-weight: 600;
+  text-decoration: none;
+  position: relative;
+}
+
+.auth-switch a::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background: var(--primary-gradient);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease-out;
+}
+
+.auth-switch a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------------------- Alerts ---------------------- */
+.auth-error {
+  color: var(--red);
+  text-align: center;
+  margin-bottom: var(--spacing-4);
+  font-weight: 500;
+  animation: shake 0.5s ease-out;
+}
+
+.auth-success {
+  color: var(--green);
+  text-align: center;
+  margin-bottom: var(--spacing-4);
+  font-weight: 500;
+  animation: formFadeIn 0.3s ease-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+
+/* ==========================================================
+   HOME BUTTON (This is the code for your icon)
+========================================================== */
+.home-button {
+  position: absolute;
+  top: var(--spacing-8);
+  left: var(--spacing-8);
+  width: 50px;
+  height: 50px;
+  background: var(--surface-color, rgba(255, 255, 255, 0.8));
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.home-button::before {
+  content: '';
+  width: 22px;
+  height: 22px;
+  background-color: var(--text-primary, #333);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='currentColor' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpolyline points='9 22 9 12 15 12 15 22'/%3E%3C/svg%3E");
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+.home-button:hover {
+  transform: scale(1.1);
+  border-color: var(--primary-color);
+  background: var(--surface-hover, rgba(255, 255, 255, 0.95));
+}
+
+@media (max-width: 768px) {
+  .home-button {
+    top: var(--spacing-4);
+    left: var(--spacing-4);
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ==========================================================
+   DARK MODE (Copied from SignUpPage.css for consistency)
+========================================================== */
+
+/* Card + internal text */
+[data-theme='dark'] .auth-form {
+  background: rgba(24, 24, 24, 0.92); /* dark opaque card */
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65);
+  color: #e9eef6;
+}
+
+/* Labels (ensure higher specificity) */
+[data-theme='dark'] .auth-form .form-group label {
+  color: rgba(233, 238, 246, 0.95);
+}
+
+/* Inputs */
+[data-theme='dark'] .auth-form .form-group input {
+  background-color: rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: #e9eef6;
+}
+
+/* Placeholder */
+[data-theme='dark'] .auth-form .form-group input::placeholder {
+  color: #bfbfbf;
+}
+
+/* Heading: uses the theme's primary gradient */
+[data-theme='dark'] .auth-form h2 {
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Submit button */
+[data-theme='dark'] .auth-form button[type="submit"] {
+  box-shadow: 0 10px 30px rgba(74, 144, 226, 0.22);
+}
+
+/* Auth switch link text */
+[data-theme='dark'] .auth-switch {
+  color: #dcdfe6;
+}
+
+[data-theme='dark'] .auth-switch a {
+  color: #9ecbff;
+}
+
+/* Feedback */
+[data-theme='dark'] .auth-error {
+  color: #ff8080;
+}
+[data-theme='dark'] .auth-success {
+  color: #9ff0b2;
+}
+
+/* Home button in dark mode */
+[data-theme='dark'] .home-button {
+  background: rgba(40, 40, 40, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+[data-theme='dark'] .home-button::before {
+  background-color: #f5f5f5;
+}

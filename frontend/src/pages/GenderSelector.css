@@ -1,0 +1,138 @@
+/*
+ * NEW STYLES FOR GENDERSELECTOR COMPONENT
+ */
+
+/* Label specific to the gender selector, matches screenshot font */
+.gender-label {
+    /* Uses the existing .form-group label styles but adds screenshot-specifics */
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #444;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 12px !important; /* Override form-group label margin */
+}
+
+/* * The main container card. 
+ * We use overflow: hidden and position: relative to contain the ::before pseudo-element.
+ */
+.gender-selector-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    max-width: 400px; /* Adjust as needed */
+    margin: 0 auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.7); /* Semi-transparent white card */
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden; /* This is crucial */
+    transition: background-color 0.4s ease;
+}
+
+/* * This ::before pseudo-element creates the colored "blob" effect
+ * that moves and changes color behind the buttons.
+ */
+.gender-selector-container::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px; /* Size of the blob */
+    height: 200px;
+    border-radius: 50%;
+    filter: blur(50px); /* Creates the soft-edge effect */
+    opacity: 0.6;
+    z-index: 1; /* Sits behind the buttons */
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), 
+                background-color 0.6s ease;
+    transform: translate(-50%, -50%) scale(1); /* Default centered position */
+}
+
+/* Wrapper for the buttons, sits on top of the blob */
+.gender-buttons-wrapper {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 20px;
+}
+
+/* * Button theme styles. 
+ * This controls the background color of the ::before blob
+ * and its position (to match screenshots).
+ */
+.gender-selector-container.theme-male::before {
+    background-color: #a0cfff; /* Blue blob */
+    transform: translate(-90%, -50%) scale(1.2);
+}
+.gender-selector-container.theme-female::before {
+    background-color: #ffb8d0; /* Pink blob */
+    transform: translate(-50%, -50%) scale(1.2);
+}
+.gender-selector-container.theme-other::before {
+    background-color: #d8bfff; /* Purple blob */
+    transform: translate(-10%, -50%) scale(1.2);
+}
+.gender-selector-container.theme-none::before {
+    background-color: #c0c0c0; /* Gray blob */
+    transform: translate(30%, -50%) scale(1);
+}
+
+
+/* * Styles for the individual circular buttons 
+ */
+.gender-button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    font-size: 28px; /* Emoji size */
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.gender-button:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* * --- Button Color Themes --- 
+ * Sets the inactive background and text color
+ */
+.gender-button.male-btn {
+    background-color: #e6f2ff;
+    color: #005fcc;
+}
+.gender-button.female-btn {
+    background-color: #fff0f5;
+    color: #dd1d69;
+}
+.gender-button.other-btn {
+    background-color: #f7f0ff;
+    color: #7b2cbf;
+}
+
+
+/* * --- Active State --- 
+ * This style is applied when value === option.value.
+ * It creates the bright colored ring and makes the button "pop".
+ * We use 'currentColor' to automatically match the button's text color.
+ */
+.gender-button.active {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 3px white, 
+                0 0 0 6px currentColor, /* The colored ring */
+                0 10px 25px rgba(0, 0, 0, 0.15);
+}
